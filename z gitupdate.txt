@@ -1,6 +1,19 @@
 WHEN UPDATING THE CODE TO REPO
+
 git status
-(if transfer/newproject) git init
+git init (if transfer/newproject) 
 git add .
 git commit -m "Removed TailwindCSS and updated webpack.mix.js setup"
 git push origin main
+
+
+
+
+Check Credential Manager anay then
+git remote -v
+git remote set-url origin (link)
+git config --global user.email "von.giducos@urios.edu.ph”
+git config --global user.name “vonpaulxgiducos" 
+or
+git config --local user.name
+git config --local user.email
