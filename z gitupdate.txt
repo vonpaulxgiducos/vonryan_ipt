@@ -1,0 +1,6 @@
+WHEN UPDATING THE CODE TO REPO
+git status
+(if transfer/newproject) git init
+git add .
+git commit -m "Removed TailwindCSS and updated webpack.mix.js setup"
+git push origin main

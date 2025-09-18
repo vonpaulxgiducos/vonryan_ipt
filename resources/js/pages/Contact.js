@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        subject: '',
         message: ''
     });
+    const [status, setStatus] = useState('');
 
     const styles = {
         container: {
@@ -83,6 +84,14 @@ const Contact = () => {
         infoText: {
             color: '#333333',
             lineHeight: '1.6'
+        },
+        alert: {
+            padding: '1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            color: '#155724',
+            backgroundColor: '#d4edda',
+            border: '1px solid #c3e6cb'
         }
     };
 
@@ -93,11 +102,16 @@ const Contact = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message! We will get back to you soon.');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        try {
+            const response = await axios.post('/api/contacts', formData);
+            setStatus('Message sent successfully!');
+            setFormData({ name: '', email: '', message: '' });
+        } catch (error) {
+            setStatus('Failed to send message. Please try again.');
+            console.error('Error:', error);
+        }
     };
 
     return (
@@ -109,6 +123,7 @@ const Contact = () => {
                     <div className="col-lg-8">
                         <div style={styles.formCard}>
                             <h2 style={styles.cardTitle}>Send a Message</h2>
+                            {status && <div style={styles.alert}>{status}</div>}
                             <form onSubmit={handleSubmit}>
                                 <div className="row">
                                     <div className="col-md-6">
@@ -134,15 +149,6 @@ const Contact = () => {
                                         />
                                     </div>
                                 </div>
-                                <label style={styles.label}>Subject</label>
-                                <input
-                                    type="text"
-                                    name="subject"
-                                    value={formData.subject}
-                                    onChange={handleChange}
-                                    style={styles.formControl}
-                                    required
-                                />
                                 <label style={styles.label}>Message</label>
                                 <textarea
                                     name="message"
@@ -168,17 +174,17 @@ const Contact = () => {
                             <h3 style={styles.cardTitle}>Contact Information</h3>
                             <div style={styles.infoItem}>
                                 <h4 style={styles.infoTitle}>Email</h4>
-                                <p style={styles.infoText}>info@yourapp.com</p>
+                                <p style={styles.infoText}>vonpaul.giducos@gmail.com</p>
                             </div>
                             <div style={styles.infoItem}>
-                                <h4 style={styles.infoTitle}>Phone</h4>
-                                <p style={styles.infoText}>+1 (555) 123-4567</p>
+                                <h4 style={styles.infoTitle}>Contact Number</h4>
+                                <p style={styles.infoText}>+639760429330</p>
                             </div>
                             <div style={styles.infoItem}>
                                 <h4 style={styles.infoTitle}>Address</h4>
                                 <p style={styles.infoText}>
-                                    123 Main Street<br />
-                                    Your City, State 12345
+                                    Brgy. Maon, Butuan City<br />
+                                    Agusan del Norte, Philippines
                                 </p>
                             </div>
                         </div>

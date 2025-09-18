@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,9 +15,22 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('giducos');
 });
 
-Route::get('/', function () {
-    return view('giducos'); // no .blade.php here
+Route::get('/contacts', function () {
+    return view('contacts');
+});
+
+Route::get('/contact-manager', function () {
+    return view('contact-manager');
+});
+
+// API Routes for Contact Management
+Route::prefix('api')->group(function () {
+    Route::get('/contacts', [ContactController::class, 'index']);
+    Route::post('/contacts', [ContactController::class, 'store']);
+    Route::get('/contacts/{id}', [ContactController::class, 'show']);
+    Route::put('/contacts/{id}', [ContactController::class, 'update']);
+    Route::delete('/contacts/{id}', [ContactController::class, 'destroy']);
 });
