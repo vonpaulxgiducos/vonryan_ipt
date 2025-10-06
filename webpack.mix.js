@@ -1,4 +1,5 @@
 const mix = require('laravel-mix');
+const path = require('path');
 
 /*
  |--------------------------------------------------------------------------
@@ -11,8 +12,30 @@ const mix = require('laravel-mix');
  */
 
 mix.js('resources/js/app.js', 'public/js')
-   .react() // for JSX/React
-   .sass('resources/sass/app.scss', 'public/css')
-   .postCss('resources/css/app.css', 'public/css', [
-       //
-   ]);
+    .react()
+    .sass('resources/sass/app.scss', 'public/css');
+
+// Add this for development
+if (mix.inProduction()) {
+    mix.version();
+} else {
+    mix.sourceMaps();
+}
+
+/*
+ |--------------------------------------------------------------------------
+ | Additional Configuration
+ |--------------------------------------------------------------------------
+ |
+ | Here we define additional configuration for our React and SASS setup,
+ | including the resolution of URL paths in our SASS files.
+ |
+ */
+
+mix.webpackConfig({
+    resolve: {
+        alias: {
+            '@': path.resolve(__dirname, 'resources/js/')
+        }
+    }
+});

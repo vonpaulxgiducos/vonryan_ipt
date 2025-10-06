@@ -66,50 +66,120 @@ const Home = () => {
         }
     };
 
+    const dashboardItems = [
+        {
+            title: 'My Courses',
+            description: 'View your enrolled courses and academic progress.',
+        },
+        {
+            title: 'Grades',
+            description: 'Check your current grades and academic performance.',
+        },
+        {
+            title: 'Schedule',
+            description: 'Access your class schedule and important dates.',
+        }
+    ];
+
     return (
         <div style={styles.container}>
             <div style={styles.contentWrapper}>
                 <div className="row justify-content-center">
                     <div className="col-12">
                         <div style={styles.jumbotron}>
-                            <h1 style={styles.title}>Welcome to Von's Website</h1>
+                            <h1 style={styles.title}>Student Dashboard</h1>
                             <p style={styles.subtitle}>
-                                Passionate developer, musician, and filmmaker.
+                                Welcome back, Student! Here's your academic overview.
                             </p>
-                            <Button 
-                                style={styles.button}
-                                onMouseOver={(e) => e.target.style.backgroundColor = '#cc0000'}
-                                onMouseOut={(e) => e.target.style.backgroundColor = '#FF0000'}
-                            >
-                                Explore
-                            </Button>
+                            <div className="row">
+                                <div className="col-md-4">
+                                    <div className="text-center">
+                                        <h3 style={{ color: '#FF0000' }}>Current GPA</h3>
+                                        <h2>3.75</h2>
+                                    </div>
+                                </div>
+                                <div className="col-md-4">
+                                    <div className="text-center">
+                                        <h3 style={{ color: '#FF0000' }}>Units Enrolled</h3>
+                                        <h2>18</h2>
+                                    </div>
+                                </div>
+                                <div className="col-md-4">
+                                    <div className="text-center">
+                                        <h3 style={{ color: '#FF0000' }}>Attendance</h3>
+                                        <h2>95%</h2>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div className="row">
-                    {['Design', 'Development', 'Deploy'].map((title, index) => (
+                    {dashboardItems.map((item, index) => (
                         <div key={index} className="col-md-4">
                             <div 
                                 style={styles.card}
                                 onMouseOver={(e) => e.target.style.transform = 'translateY(-5px)'}
                                 onMouseOut={(e) => e.target.style.transform = 'translateY(0)'}
                             >
-                                <h3 style={styles.cardTitle}>{title}</h3>
+                                <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>
+                                    {item.icon}
+                                </div>
+                                <h3 style={styles.cardTitle}>{item.title}</h3>
                                 <p style={styles.cardText}>
-                                    Modern approach to {title.toLowerCase()}.
-                                    Fresh and efficient solutions for your needs.
+                                    {item.description}
                                 </p>
                                 <Button 
                                     style={styles.button}
                                     onMouseOver={(e) => e.target.style.backgroundColor = '#cc0000'}
                                     onMouseOut={(e) => e.target.style.backgroundColor = '#FF0000'}
                                 >
-                                    Learn More
+                                    View Details
                                 </Button>
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="row mt-4">
+                    <div className="col-12">
+                        <div style={styles.card}>
+                            <h3 style={styles.cardTitle}>Upcoming Deadlines</h3>
+                            <div className="table-responsive">
+                                <table className="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Course</th>
+                                            <th>Assignment</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Oct 5, 2025</td>
+                                            <td>Mathematics</td>
+                                            <td>Calculus Project</td>
+                                            <td><span className="text-warning">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Oct 7, 2025</td>
+                                            <td>Physics</td>
+                                            <td>Lab Report</td>
+                                            <td><span className="text-danger">Due Soon</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Oct 10, 2025</td>
+                                            <td>Programming</td>
+                                            <td>Final Project</td>
+                                            <td><span className="text-primary">In Progress</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

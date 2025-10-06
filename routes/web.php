@@ -15,7 +15,7 @@ use App\Http\Controllers\ContactController;
 */
 
 Route::get('/', function () {
-    return view('giducos');
+    return view('auth');  // This points to auth.blade.php
 });
 
 Route::get('/contacts', function () {
@@ -34,3 +34,8 @@ Route::prefix('api')->group(function () {
     Route::put('/contacts/{id}', [ContactController::class, 'update']);
     Route::delete('/contacts/{id}', [ContactController::class, 'destroy']);
 });
+
+// Single route to handle all React routes
+Route::get('/{any?}', function () {
+    return view('app');
+})->where('any', '.*');

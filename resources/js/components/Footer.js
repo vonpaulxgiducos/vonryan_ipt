@@ -28,9 +28,9 @@ const Footer = () => {
             <div className="container py-4">
                 <div className="row align-items-center">
                     <div className="col-md-6 mb-3 mb-md-0">
-                        <h5 style={brandStyle} className="mb-2">About Me.</h5>
+                        <h5 style={brandStyle} className="mb-2">Father Saturnino Urios University</h5>
                         <p className="mb-1" style={{ color: '#FFFFFF' }}>
-                            For more inquiries, email me on vonpaul.giducos@gmail.com
+                            Luceat Lux Vestra | Contact us on fb: FSUU, Butuan City Philippines
                         </p>
                     </div>
                     
@@ -64,7 +64,7 @@ const Footer = () => {
                             </a>
                         </div>
                         <p className="mb-0" style={{ color: '#FFFFFF', fontSize: '0.9rem' }}>
-                            &copy; {currentYear} Von Giducos. All rights reserved.
+                            &copy; {currentYear} FSUU. All rights reserved.
                         </p>
                     </div>
                 </div>
@@ -73,7 +73,7 @@ const Footer = () => {
                 <div className="row">
                     <div className="col-12 text-center">
                         <small style={{ color: '#FFFFFF' }}>
-                            FB | Von Paul Giducos
+                            Student Dashboard
                         </small>
                     </div>
                 </div>

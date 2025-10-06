@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const location = useLocation();
+    const navigate = useNavigate();
 
     const toggleNavbar = () => {
         setIsOpen(!isOpen);
@@ -42,11 +43,32 @@ const Navbar = () => {
         border: active ? '1px solid #FF0000' : '1px solid transparent'
     });
 
+    const logoutButtonStyle = {
+        background: 'transparent',
+        border: '1px solid #FF0000',
+        color: '#FFFFFF',
+        padding: '8px 16px',
+        borderRadius: '5px',
+        cursor: 'pointer',
+        transition: 'all 0.3s ease',
+        marginLeft: '20px'
+    };
+
+    const handleLogout = () => {
+        // Clear any stored authentication
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('userRole');
+        // Navigate to login page
+        navigate('/');
+    };
+
+    const navItems = ['Dashboard', 'Personal Info', 'Contact', 'Contact Manager'];
+
     return (
         <nav className="navbar navbar-expand-lg" style={navbarStyle}>
             <div className="container">
-                <Link className="navbar-brand" to="/" style={brandStyle}>
-                    VonDev
+                <Link className="navbar-brand" to="/dashboard" style={brandStyle}>
+                    Student
                 </Link>
                 
                 <button className="navbar-toggler" type="button" onClick={toggleNavbar}>
@@ -55,20 +77,20 @@ const Navbar = () => {
                 
                 <div className={`collapse navbar-collapse ${isOpen ? 'show' : ''}`} id="navbarNav">
                     <ul className="navbar-nav" style={{ marginLeft: '50px', display: 'flex', flexDirection: 'row' }}>
-                        {['Home', 'About', 'Contact', 'Contact Manager'].map((item, index) => (
+                        {navItems.map((item, index) => (
                             <li className="nav-item" key={index} style={{ marginRight: '30px' }}>
                                 <Link 
                                     className="nav-link" 
-                                    to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`}
+                                    to={`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`}
                                     onClick={closeNavbar}
-                                    style={linkStyle(isActive(item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`))}
+                                    style={linkStyle(isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`))}
                                     onMouseEnter={(e) => {
-                                        if (!isActive(item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`)) {
+                                        if (!isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`)) {
                                             e.target.style.color = '#FF0000';
                                         }
                                     }}
                                     onMouseLeave={(e) => {
-                                        if (!isActive(item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`)) {
+                                        if (!isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`)) {
                                             e.target.style.color = '#FFFFFF';
                                         }
                                     }}
@@ -78,6 +100,20 @@ const Navbar = () => {
                             </li>
                         ))}
                     </ul>
+                    <button
+                        onClick={handleLogout}
+                        style={logoutButtonStyle}
+                        onMouseEnter={(e) => {
+                            e.target.style.background = '#FF0000';
+                            e.target.style.color = '#FFFFFF';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.target.style.background = 'transparent';
+                            e.target.style.color = '#FFFFFF';
+                        }}
+                    >
+                        Logout
+                    </button>
                 </div>
             </div>
         </nav>
