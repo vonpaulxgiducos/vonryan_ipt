@@ -62,13 +62,13 @@ const Navbar = () => {
         navigate('/');
     };
 
-    const navItems = ['Dashboard', 'Personal Info', 'Contact', 'Contact Manager'];
+    const navItems = ['Students', 'Faculty', 'Courses', 'Departments', 'Academic Years', 'My Profile'];
 
     return (
         <nav className="navbar navbar-expand-lg" style={navbarStyle}>
             <div className="container">
                 <Link className="navbar-brand" to="/dashboard" style={brandStyle}>
-                    Student
+                    University Portal
                 </Link>
                 
                 <button className="navbar-toggler" type="button" onClick={toggleNavbar}>
@@ -81,16 +81,16 @@ const Navbar = () => {
                             <li className="nav-item" key={index} style={{ marginRight: '30px' }}>
                                 <Link 
                                     className="nav-link" 
-                                    to={`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`}
+                                    to={`/dashboard/${item.toLowerCase().replace(' ', '-')}`}
                                     onClick={closeNavbar}
-                                    style={linkStyle(isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`))}
+                                    style={linkStyle(isActive(`/dashboard/${item.toLowerCase().replace(' ', '-')}`))}
                                     onMouseEnter={(e) => {
-                                        if (!isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`)) {
+                                        if (!isActive(`/dashboard/${item.toLowerCase().replace(' ', '-')}`)) {
                                             e.target.style.color = '#FF0000';
                                         }
                                     }}
                                     onMouseLeave={(e) => {
-                                        if (!isActive(`/dashboard${item === 'Dashboard' ? '' : `/${item.toLowerCase().replace(' ', '-')}`}`)) {
+                                        if (!isActive(`/dashboard/${item.toLowerCase().replace(' ', '-')}`)) {
                                             e.target.style.color = '#FFFFFF';
                                         }
                                     }}

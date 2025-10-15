@@ -49,8 +49,8 @@ const AdminLogin = () => {
         e.preventDefault();
         // Add your login logic here
         console.log('Login attempt:', credentials);
-        // Temporary navigation - replace with actual auth logic
-        navigate('/dashboard/admin');
+        // Changed navigation path to /dashboard
+        navigate('/dashboard');
     };
 
     return (

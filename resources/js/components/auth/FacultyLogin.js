@@ -47,10 +47,8 @@ const FacultyLogin = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // Add your login logic here
         console.log('Login attempt:', credentials);
-        // Temporary navigation - replace with actual auth logic
-        navigate('/dashboard/faculty');
+        navigate('/dashboard');  // Changed from /dashboard/faculty
     };
 
     return (

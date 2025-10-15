@@ -1,39 +1,22 @@
-isave nis repos
+30%
+MAKA ADD ug STUDENT and FACULTY ang ADMIN, tapos largo na log in ang ang 
+FACULTY and STUDENT, hatagan ra silag email ug pass largo
+FOCUS SA SA ADMIN DASHBOARD KAY MAO TOY KAILANGAN PARA MAKA ADD EDIT DELETE ARCHIVE, 
+BALI IGO RAKAN MO REFLECT SA STUDENT UG FACULTY
+FINALIZE ADMIN, HATAGI FUNCTIONALITY TANAN
 
-mag add ug  or change password
+SABTON ANG DATABASE, unsay stepbystep, dapat makita sa database, patudlo cresan
 
+
+60%
+ma finalize na ang STUDENT and FACULTY nga page, bali igo rakan mo reflect 
+didto ang naa sa ADMIN
+
+maka add ug admin account, tas ang student ug faculty maka change sa ila pass, but ang ila default pass
+kay ilang name
+
+
+100%
+ANG DESIGN NAA NA SA SCSS, FINALIZE ANG DESIGN
 maka forgot password
-himog navbar, card, footer, button sa different roles
-
-
-
-
-
-
-PUSH TO GITHUB REPOSITORY
-Himo saka repository sa github tapos inig human nimo create adto ka sa terminal nimo sa vstudio
-
-Check Credential Manager anay then
-git remote -v
-git remote set-url origin (link)
-or
-git config --local user.name
-git config --local user.email
-
-PUSH TO NEW MADE GITHUB REPOSITORY
-Git init
-Git add . 	
-Git commit -m “changes sa code”
-git remote add origin (http link sa imo file repository)
-git branch -M main
-git push -u origin main
-
-WHEN UPDATING THE CODE TO REPO
-git status
-(if transfer/newproject) git init
-git add .
-git commit -m "Removed TailwindCSS and updated webpack.mix.js setup"
-git push origin main
-
-CLONING
-git clone (link)
+mag add ug  or change password

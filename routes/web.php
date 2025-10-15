@@ -36,6 +36,7 @@ Route::prefix('api')->group(function () {
 });
 
 // Single route to handle all React routes
+// Make sure this is the last route
 Route::get('/{any?}', function () {
     return view('app');
 })->where('any', '.*');

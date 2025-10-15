@@ -1,3 +1,10 @@
+Check Credential Manager anay then
+git remote -v
+git remote set-url origin (link)
+or
+git config --local user.name
+git config --local user.email
+
 WHEN UPDATING THE CODE TO REPO
 
 git status
@@ -9,11 +16,26 @@ git push origin main
 
 
 
+
+
+
+PUSH TO NEW GITHUB REPOSITORY
+Himo saka repository sa github tapos inig human nimo create adto ka sa terminal nimo sa vstudio
+
 Check Credential Manager anay then
 git remote -v
 git remote set-url origin (link)
-git config --global user.email "von.giducos@urios.edu.ph”
-git config --global user.name “vonpaulxgiducos" 
 or
 git config --local user.name
 git config --local user.email
+
+PUSH TO NEW MADE GITHUB REPOSITORY
+Git init
+Git add . 	
+Git commit -m “changes sa code”
+git remote add origin (http link sa imo file repository)
+git branch -M main
+git push -u origin main
+
+CLONING
+git clone (link)
