@@ -15,7 +15,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminSeeder::class,
-            AcademicYearSeeder::class
+            AcademicYearSeeder::class,
+            DepartmentSeeder::class,
         ]);
     }
 }

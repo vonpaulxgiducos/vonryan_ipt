@@ -24,18 +24,14 @@ const MyProfile = () => {
         
         const fetchAdminData = async () => {
             try {
+                setIsLoading(true);
                 const response = await axios.get('/api/admin/1');
-                if (isMounted) {
-                    setAdminData(response.data);
-                    setEditData(response.data);
-                    setIsLoading(false);
-                }
+                setAdminData(response.data);
             } catch (error) {
-                if (isMounted) {
-                    console.error('Error fetching admin data:', error);
-                    setError('Failed to load admin data');
-                    setIsLoading(false);
-                }
+                setError(error.response?.data?.message || 'Failed to fetch admin data');
+                console.error('Error fetching admin data:', error);
+            } finally {
+                setIsLoading(false);
             }
         };
 

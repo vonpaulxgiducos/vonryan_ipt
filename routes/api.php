@@ -5,6 +5,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AcademicYearController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\FacultyController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,3 +43,41 @@ Route::prefix('academic-years')->group(function () {
     Route::put('/{id}', [AcademicYearController::class, 'update']);
     Route::delete('/{id}', [AcademicYearController::class, 'destroy']);
 });
+
+Route::prefix('departments')->group(function () {
+    Route::get('/', [DepartmentController::class, 'index']);
+    Route::post('/', [DepartmentController::class, 'store']);
+    Route::put('/{id}', [DepartmentController::class, 'update']);
+    Route::delete('/{id}', [DepartmentController::class, 'destroy']);
+});
+
+// Student Routes
+Route::prefix('students')->group(function () {
+    Route::get('/', [StudentController::class, 'index']);
+    Route::post('/', [StudentController::class, 'store']);
+    Route::put('/{id}', [StudentController::class, 'update']);
+    Route::delete('/{id}', [StudentController::class, 'destroy']);
+});
+
+// Faculty Routes
+Route::prefix('faculty')->group(function () {
+    Route::get('/', [FacultyController::class, 'index']);
+    Route::post('/', [FacultyController::class, 'store']);
+    Route::put('/{id}', [FacultyController::class, 'update']);
+    Route::delete('/{id}', [FacultyController::class, 'destroy']);
+});
+
+// Course Routes
+Route::prefix('courses')->group(function () {
+    Route::get('/', [CourseController::class, 'index']);
+    Route::post('/', [CourseController::class, 'store']);
+    Route::put('/{id}', [CourseController::class, 'update']);
+    Route::delete('/{id}', [CourseController::class, 'destroy']);
+});
+
+// Auth Routes
+Route::post('/auth/login', [AuthController::class, 'login']);
+Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+// Dashboard Stats
+Route::get('/dashboard/stats', [AdminController::class, 'getDashboardStats']);
